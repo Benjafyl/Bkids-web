@@ -161,18 +161,13 @@ de Google durante cada despliegue.
 `src/data/promotions.ts` centraliza las novedades destacadas y la promoción de lunes 2x1.
 El afiche de días fríos y lluvia fue retirado de Inicio.
 Los afiches originales están en `public/images/promotions/` y se muestran completos.
-En Inicio, los afiches y botones de cumpleaños y Navidad enlazan a sus respectivas páginas:
-- Cumpleaños: 20% de descuento solo en planes básicos durante noviembre de 2026;
-  vence el 1 de diciembre de 2026 a las 00:00 de Santiago.
-- Talleres de Navidad: 14 al 18 de diciembre de 2026, 9:00 a 13:00, niños de 3 a 8 años
-  sin pañales; $20.000 diario, $18.000 hermanos y $80.000 semana. Incluye materiales,
-  juego y colación. Se oculta el 19 de diciembre a las 00:00 de Santiago.
-Los originales recibidos el 5 de noviembre de 2026 se conservan sin recortes como
-`cumpleanos-noviembre-2026-bkids.jpg` y `talleres-navidad-diciembre-2026-bkids.jpg`.
+El afiche de verano y su botón en Inicio enlazan a `/talleres#talleres-verano`.
+En Talleres se puede consultar por WhatsApp. El archivo original es
+`talleres-verano-enero-2027-bkids.jpg` y las tarifas se editan en `summerWorkshopPromotion.rates`.
+Los talleres son del 4 al 29 de enero de 2027, de 9:00 a 13:00, con materiales y colación.
+El anuncio se oculta en ambas páginas el 30 de enero a las 00:00 de Santiago.
 `ActivePromotionsSection` y `ScheduledPromotionBanner` usan `connection()` para evaluar
-la vigencia en cada petición. Inicio, Cumpleaños y Talleres se renderizan en servidor:
-los anuncios vencidos desaparecen sin otro redeploy (`expiresAt`, límite exclusivo).
-La oferta de octubre de 2026 ya no se publica.
+la vigencia en cada petición sin otro despliegue (`expiresAt`, límite exclusivo).
 Los precios regulares de entradas se mantienen en `src/data/site.ts`.
 
 ## Firma De Desarrollo

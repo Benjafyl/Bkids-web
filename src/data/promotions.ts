@@ -12,6 +12,7 @@ export type PromotionBanner = {
   secondaryHref?: string;
   expiresAt?: string;
   imageAspect?: "square" | "poster" | "portrait";
+  rates?: { label: string; price: string }[];
 };
 
 export const homePromotion: PromotionBanner = {
@@ -26,43 +27,30 @@ export const homePromotion: PromotionBanner = {
   secondaryHref: contact.whatsappUrl,
 };
 
-export const birthdayNovemberPromotion: PromotionBanner = {
-  eyebrow: "Noviembre de 2026 · Solo planes básicos",
-  title: "20% de descuento en cumpleaños",
-  text: "Celebra su cumpleaños en BKids durante noviembre de 2026 con un 20% de descuento, válido solo para planes básicos. Consulta disponibilidad y organiza su gran día con nosotros.",
-  image: "/images/promotions/cumpleanos-noviembre-2026-bkids.jpg",
-  alt: "20% de descuento en cumpleaños en BKids durante noviembre de 2026, solo válido para planes básicos",
-  primaryLabel: "Consultar descuento",
-  primaryHref: `${contact.whatsappUrl.split("?")[0]}?text=${encodeURIComponent(
-    "Hola BKids, quiero consultar por el 20% de descuento en planes básicos de cumpleaños durante noviembre de 2026.",
-  )}`,
-  expiresAt: "2026-12-01T00:00:00-03:00",
-};
-
-export const christmasWorkshopPromotion: PromotionBanner = {
-  eyebrow: "14 al 18 de diciembre de 2026",
-  title: "Talleres de Navidad",
-  text: "De 9:00 a 13:00, para niños de 3 a 8 años sin pañales. $20.000 diario, $18.000 hermanos y $80.000 la semana. Incluye materiales, juego y colación. Te esperamos en Camino El Alba 12620, Local 16B, Las Condes.",
-  image: "/images/promotions/talleres-navidad-diciembre-2026-bkids.jpg",
-  alt: "Talleres de Navidad BKids del 14 al 18 de diciembre, de 9:00 a 13:00, para niños de 3 a 8 años sin pañales: $20.000 diario, $18.000 hermanos y $80.000 semana; incluye materiales, juego y colación",
+export const summerWorkshopPromotion: PromotionBanner = {
+  eyebrow: "Del 4 al 29 de enero de 2027",
+  title: "Talleres de verano",
+  text: `¡Ven a jugar y crear de 9:00 a 13:00! Incluimos los materiales y la colación. Te esperamos en ${contact.address}.`,
+  rates: [
+    { label: "Por día", price: "$20.000" },
+    { label: "Hermanos", price: "$18.000" },
+    { label: "Por semana", price: "$80.000" },
+  ],
+  image: "/images/promotions/talleres-verano-enero-2027-bkids.jpg",
+  alt: "Talleres de verano en BKids del 4 al 29 de enero de 2027, de 9:00 a 13:00",
   imageAspect: "portrait",
-  primaryLabel: "Consultar talleres",
+  primaryLabel: "Consultar por WhatsApp",
   primaryHref: `${contact.whatsappUrl.split("?")[0]}?text=${encodeURIComponent(
-    "Hola BKids, quiero consultar por los talleres de Navidad del 14 al 18 de diciembre de 2026.",
+    "Hola BKids, quiero consultar por los cupos de los talleres de verano de enero de 2027.",
   )}`,
-  expiresAt: "2026-12-19T00:00:00-03:00",
+  expiresAt: "2027-01-30T00:00:00-03:00",
 };
 
 export const homeFeaturedPromotions: PromotionBanner[] = [
   {
-    ...birthdayNovemberPromotion,
-    primaryLabel: "Ver cumpleaños",
-    primaryHref: "/cumpleanos#promocion-cumpleanos",
-  },
-  {
-    ...christmasWorkshopPromotion,
-    primaryLabel: "Ver talleres de Navidad",
-    primaryHref: "/talleres#talleres-navidad",
+    ...summerWorkshopPromotion,
+    primaryLabel: "Ver talleres de verano",
+    primaryHref: "/talleres#talleres-verano",
   },
 ];
 

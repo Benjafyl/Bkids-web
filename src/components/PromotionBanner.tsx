@@ -58,7 +58,7 @@ export function PromotionBanner({
     imageAspect === "poster"
       ? "aspect-[9/16] max-w-[390px] sm:max-w-[430px]"
       : imageAspect === "portrait"
-        ? "aspect-[533/640] max-w-[480px]"
+        ? "aspect-[4/5] max-w-[480px]"
         : "aspect-square max-w-[520px]";
   const flyer = (
     <Image
@@ -86,6 +86,18 @@ export function PromotionBanner({
               <p className="mt-5 max-w-2xl text-lg font-semibold leading-8 text-slate-700">
                 {promotion.text}
               </p>
+              {promotion.rates && (
+                <dl className="mt-6 grid max-w-md grid-cols-3 divide-x divide-sky-200 rounded-2xl bg-white py-4 text-center">
+                  {promotion.rates.map(({ label, price }) => (
+                    <div key={label}>
+                      <dt className="text-xs font-bold text-slate-600 sm:text-sm">{label}</dt>
+                      <dd className="mt-1 font-display text-lg font-black leading-none text-[#063f83] sm:text-2xl">
+                        {price}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
               <div className="mt-7 flex flex-col gap-3 sm:flex-row">
                 <PromoLink href={promotion.primaryHref} label={promotion.primaryLabel} />
                 {promotion.secondaryHref && promotion.secondaryLabel ? (

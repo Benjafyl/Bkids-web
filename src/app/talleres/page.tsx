@@ -5,7 +5,7 @@ import { WorkshopsHero } from "@/components/WorkshopsHero";
 import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { buildMetadata } from "@/data/seo";
 import { ScheduledPromotionBanner } from "@/components/ScheduledPromotionBanner";
-import { christmasWorkshopPromotion } from "@/data/promotions";
+import { summerWorkshopPromotion } from "@/data/promotions";
 
 export const metadata = buildMetadata("/talleres");
 
@@ -13,7 +13,7 @@ export default function WorkshopsPage() {
   return (
     <>
       <WorkshopsHero />
-      <ScheduledPromotionBanner promotion={christmasWorkshopPromotion} id="talleres-navidad" />
+      <ScheduledPromotionBanner promotion={summerWorkshopPromotion} id="talleres-verano" />
       <WorkshopInfoSection />
       <WorkshopGallery />
       <WorkshopCTA />
